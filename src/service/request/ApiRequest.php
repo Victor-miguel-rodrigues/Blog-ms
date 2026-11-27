@@ -12,8 +12,9 @@ class ApiRequest {
             return null;
         }
 
-        foreach(['titulo', 'descricao', 'categoria', 'data'] as $camp){
-            if(empty($request[$camp])){
+        foreach(['titulo', 'descricao', 'categoria', 'data', 'destaque','cidade','imagem'] as $camp){
+            if(empty($request[$camp] || $request[$camp] == '')){
+                echo $camp;
                 return null;
             }
         }
@@ -24,6 +25,7 @@ class ApiRequest {
             "categoria" => $request['categoria'],
             "data" => $request['data'],
             "destaque" => $request['destaque'],
+            "cidade" => $request['cidade'],
             "imagem" => $request['imagem']
         ];
 
