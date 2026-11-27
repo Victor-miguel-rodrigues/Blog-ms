@@ -11,8 +11,12 @@ tituloDiario.textContent = "A fuga das galinhas hoje"
 
 async function buscarDados(){
     try{
-        const response = await fetch('/crud-simples/api/posters',
-           
+        const response = await fetch('/crud-simples/api/posters',{
+                method: "GET",
+                 headers: {
+                    "Content-Type": "application/json",
+                },
+            }
         );
    
         if(!response.ok){
@@ -24,7 +28,6 @@ async function buscarDados(){
 
         for(let a = 0; a < dados.length; a++){
                 cards += `
-                <div class="cards">
                     <div class="card">
                         <div class="logo-card">
                             <img src="${dados[a].imagem}" alt="${dados[a].titulo}">
@@ -55,6 +58,9 @@ async function buscarDados(){
     }
 }
 
+function slug(title){
+
+}
 
 
 buscarDados();

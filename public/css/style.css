@@ -56,6 +56,9 @@ body {
 .logo::after {
     content: ".";
     color: var(--blue);
+    position: absolute;
+    left: -1%;
+    top: 5%;
 }
 
 .listener {
@@ -369,7 +372,7 @@ body {
 
     .logo {
         left: 15px;
-        font-size: 1.35rem;
+        font-size: 1.2rem;
     }
 
     .listener {
@@ -498,7 +501,7 @@ body {
 
     .logo {
         left: 10px;
-        font-size: 1.15rem;
+        font-size: 1rem;
     }
 
     .listener {
