@@ -12,4 +12,9 @@ class TestController {
     public function app(){
        require_once __DIR__ . "/../../public/view/login.html";
     }
+    
+
+    public function home(){
+        require_once __DIR__ . "/../../public/view/home.html";
+    }
 }

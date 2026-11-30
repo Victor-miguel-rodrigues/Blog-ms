@@ -340,6 +340,78 @@ body {
     font-size: .85rem;
 }
 
+.pm{
+    height: 58vh;
+}
+
+
+#noticiais {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 380px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #1e1e2e;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+#noticiais label {
+  color: #cdd6f4;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#noticiais input {
+  padding: 12px 16px;
+  border: 2px solid #45475a;
+  border-radius: 10px;
+  background: #313244;
+  color: #f5f5f5;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#noticiais input:focus {
+  outline: none;
+  border-color: #89b4fa;
+  box-shadow: 0 0 0 3px rgba(137, 180, 250, 0.2);
+}
+
+#noticiais input::placeholder {
+  color: #6c7086;
+}
+
+#noticiais button {
+  margin-top: 8px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #89b4fa, #cba6f7);
+  color: #1e1e2e;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#noticiais button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(137, 180, 250, 0.4);
+}
+
+#noticiais button:active {
+  transform: translateY(0);
+}
+
+#login{
+    color: white;
+}
+
 /* TABLETS */
 
 @media (max-width: 950px) {

@@ -13,8 +13,7 @@ class ApiRequest {
         }
 
         foreach(['titulo', 'descricao', 'categoria', 'data', 'destaque','cidade','imagem'] as $camp){
-            if(empty($request[$camp] || $request[$camp] == '')){
-                echo $camp;
+           if (!isset($request[$camp]) || trim($request[$camp]) === '') {
                 return null;
             }
         }
@@ -30,4 +29,29 @@ class ApiRequest {
         ];
 
     }
+
+
+
+    /**
+     * session_start();
+
+// Geração do token
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// Validação (exemplo para POST)
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+        die('CSRF token inválido');
+    }
+    // Processar dados...
+}   
+     */
+
+
+
+
+
+
 }
