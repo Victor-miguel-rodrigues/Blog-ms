@@ -36,5 +36,10 @@ class UserController {
 
     }
 
+
+    public function logout(){
+        return json_encode(['recebido' => "sim"]);
+    }
+
 }
 

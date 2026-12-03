@@ -20,6 +20,7 @@ SimpleRouter::group(['prefix' => 'crud-simples'], function () {
         SimpleRouter::get('/app', [TestController::class, 'app']);
         SimpleRouter::post('app/login', [UserController::class, 'login']);
         SimpleRouter::get('app/home', [TestController::class, 'home']);
+        SimpleRouter::post("app/logout", [UserController::class, 'logout']);
 });
 
 SimpleRouter::start();
