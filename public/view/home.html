@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>home</title>
     <link rel="stylesheet" href="../public/css/style.css?">
+    <link rel="stylesheet" href="../public/css/home.css?">
 </head>
 <body>
     
@@ -14,7 +15,7 @@
         </div>
         <div class="container">
             <ul class="listener">
-                <span id="userr"></span>
+                <span id="userr">nome usuario!</span>
                 <button type="submit" id="logout">sair</button>
             </ul>
         </div>
@@ -23,14 +24,49 @@
 
 
     <main>
+            <section>
+                    <div class="row">
+                        <h1>noticias publicadas</h1>
+                        <p>mostrando 4 de 38 noticias</p>
+                    </div>
+                    <button>Criar nova Noticia</button>
+            </section>
 
-        <section>
-            <form id="cadasatrarNoticiais">
+            <section>
+                <span>Cidades</span>
+                <select name="cidade" id="">
+                    <option value="escolher">Escolha uma cidade</option>
+                    <option value="cid" id="cid">cid</option>
+                </select>
+            </section>
 
-            </form>
-        </section>
+            <section>
+                 <table>
+                     <thead>
+                        <tr>
+                            <td>titulo</td>
+                            <td>cidade</td>
+                            <td>data</td>
+                            <td>destaque</td>
+                            <td class="action" colspan="2">ações</td>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr>
+                            <td>Feira de tecnologia reúne estudantes em Campo Grande</td>
+                            <td>Campo Grande</td>
+                            <td>28/11/2026</td>
+                            <td>Sim</td>
+                            <td><button id="edit">Editar</button></td>
+                            <td><button id="del">Excluir</button></td>
+                        </tr>
+                     </tbody>
+                 </table>
 
+
+            </section>
     </main>
+
 
 
 
@@ -43,6 +79,7 @@
     </footer>
 
 
-    <script src="../public/js/home.js?9999" defer></script>
+    <script src="../public/js/home.js?999999" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" ></script>
 </body>
 </html>

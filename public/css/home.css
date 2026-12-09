@@ -1,0 +1,109 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #0B0B0F;
+    font-family: 'Ubuntu Mono', monospace;
+    font-size: 16px;
+}
+
+main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* Seção 1: título + botão criar */
+main > section:nth-of-type(1) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+.row h1 { margin: 0; font-size: 32px; }
+.row p  { margin: 6px 0 0; color: #4B5563; }
+
+/* Botões */
+button {
+    font: inherit;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid #0B0B0F;
+    background: #fff;
+    color: #0B0B0F;
+    cursor: pointer;
+}
+button:disabled {
+    color: #4B5563;
+    border-color: #9CA3AF;
+    cursor: not-allowed;
+}
+main > section:nth-of-type(1) > button {   /* Criar nova notícia */
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+    color: #fff;
+}
+tbody td:last-child button {               /* Excluir */
+    color: #B91C1C;
+    border-color: #B91C1C;
+}
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid #1D4ED8;
+    outline-offset: 2px;
+}
+
+/* Seção 2: filtro de cidade */
+main > section:nth-of-type(2) {
+    max-width: 280px;
+    margin: 24px 0;
+}
+main > section:nth-of-type(2) span {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+select {
+    font: inherit;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid #0B0B0F;
+    border-radius: 0;
+    background: #fff;
+    color: #0B0B0F;
+}
+
+/* Seção 3: tabela (a section serve de moldura e de scroll) */
+main > section:nth-of-type(3) {
+    overflow-x: auto;
+    border: 2px solid #0B0B0F;
+    box-shadow: 4px 4px 0 #1D4ED8;
+}
+table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+thead td,
+thead th {
+    text-align: left;
+    padding: 12px 16px;
+    background: #0B0B0F;
+    color: #fff;
+    font-weight: 700;
+}
+tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #D1D5DB;
+    vertical-align: middle;
+}
+
+.action{
+    text-align: center;
+}
+tbody td:nth-child(3) { font-variant-numeric: tabular-nums; }  /* data */
+tbody td:nth-child(n+5) { white-space: nowrap; }               /* ações */
