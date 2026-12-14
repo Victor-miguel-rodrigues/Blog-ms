@@ -19,11 +19,6 @@ class ApiController {
 
     public function all(){
         $dadosDb = $this->model->getAll();
-        $dados = [
-            'titulo' => "isso para dormi",
-            'paragrafo' => "nonanenem"
-        ];
-
         return json_encode($dadosDb);
     }
 
@@ -49,6 +44,12 @@ class ApiController {
                 "code" => http_response_code()
             ]);
         }
-        
+    }
+
+
+    public function delete($id){
+
+        $vinda = $this->model->delete($id);
+        return json_encode([$vinda]);
     }
 }

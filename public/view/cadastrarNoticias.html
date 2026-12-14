@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nova notícia</title>
+    <link rel="stylesheet" href="../../public/css/style.css?">
+    <link rel="stylesheet" href="../../public/css/cadastro.css?">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <p>Portal de Notícias MS</p>
+        </div>
+        <div class="container">
+            <ul class="listener">
+                <span id="userr">nome usuario!</span>
+                <button type="button" id="logout">sair</button>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <p><a href="../../app/home">Voltar para as notícias</a></p>
+        <h1>Nova notícia</h1>
+
+        <form id="cadasatrarNoticiais" novalidate>
+
+            <div>
+                <label for="titulo">Título</label>
+                <input id="titulo" name="titulo" type="text" maxlength="120" required aria-describedby="titulo-erro">
+                <p id="titulo-erro" class="err" hidden>Informe um título para publicar. Use até 120 caracteres.</p>
+            </div>
+
+            <div>
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" required aria-describedby="descricao-dica"></textarea>
+                <p id="descricao-dica" class="hint">Texto da notícia. Descreva também a imagem para quem usa leitor de tela.</p>
+            </div>
+
+            <div class="grid">
+                <div>
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Selecione</option>
+                        <option value="cidades">Cidades</option>
+                        <option value="politica">Política</option>
+                        <option value="economia">Economia</option>
+                        <option value="esportes">Esportes</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="cidade">Cidade</label>
+                    <select id="cidade" name="cidade" required>
+                        <option value="">Selecione</option>
+                        <option value="corumba">Corumbá</option>
+                        <option value="campo-grande">Campo Grande</option>
+                        <option value="dourados">Dourados</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="data">Data</label>
+                    <input id="data" name="data" type="date" required>
+                </div>
+            </div>
+
+           <div>
+                <label for="imagem">Imagem de capa (URL)</label>
+                <input id="imagem" name="imagem" type="url" placeholder="https://..." required aria-describedby="imagem-dica">
+                <p id="imagem-dica" class="hint">Link direto da imagem (JPG ou PNG).</p>
+            </div>
+
+            <label class="destaque" for="destaque">
+                <input id="destaque" name="destaque" type="checkbox">
+                Destacar na página inicial
+            </label>
+
+            <div class="botoes">
+                <button type="submit" class="primario">Publicar notícia</button>
+                <button type="button" id="cancelar">Cancelar</button>
+            </div>
+
+        </form>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-content">
+            <p class="rodape-logo">Portal de Notícias MS</p>
+            <p>Notícias de Mato Grosso do Sul, direto ao ponto.</p>
+            <p>© 2026 Portal de Notícias MS. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../public/js/cadastro.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

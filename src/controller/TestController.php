@@ -18,5 +18,7 @@ class TestController {
         require_once __DIR__ . "/../../public/view/home.html";
     }
 
-    
+    public function cadastro(){
+        require_once __DIR__ . "/../../public/view/cadastrarNoticias.html";
+    }
 }

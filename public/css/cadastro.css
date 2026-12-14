@@ -1,0 +1,132 @@
+* { box-sizing: border-box; }
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+main > p { margin: 0 0 16px; }
+main h1  { margin: 0 0 32px; font-size: 32px; }
+
+a { color: #1D4ED8; }
+
+/* Formulário */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid #0B0B0F;
+    border-radius: 0;
+    background: #fff;
+    color: #0B0B0F;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input[type="file"] { padding: 8px; }
+
+/* Cidade / categoria / data lado a lado */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+/* Dicas e erros */
+.hint {
+    margin: 6px 0 0;
+    color: #4B5563;
+    font-size: 14px;
+}
+
+.err {
+    margin: 6px 0 0;
+    color: #B91C1C;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+[hidden] { display: none; }
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border-color: #B91C1C;
+}
+
+/* Checkbox de destaque */
+.destaque {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin: 0;
+    font-weight: 400;
+}
+
+.destaque input {
+    width: 24px;
+    min-height: 24px;
+    height: 24px;
+    padding: 0;
+    accent-color: #1D4ED8;
+}
+
+/* Botões */
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+form button {
+    font: inherit;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 2px solid #0B0B0F;
+    background: #fff;
+    color: #0B0B0F;
+    cursor: pointer;
+}
+
+form button.primario {
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+    color: #fff;
+}
+
+form button:disabled {
+    color: #4B5563;
+    border-color: #9CA3AF;
+    cursor: not-allowed;
+}
+
+/* Foco visível */
+form button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+    outline: 3px solid #1D4ED8;
+    outline-offset: 2px;
+}

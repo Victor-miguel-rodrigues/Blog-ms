@@ -47,4 +47,17 @@ class ApiModel {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+
+
+    public function delete($id){
+      $instante = $this->config->RequisicaoDB();
+      $stmt = $instante->prepare('Delete from noticiais where id = ?');
+      $stmt->execute([$id]);
+
+      if($stmt->rowCount() > 0){
+         return true;
+      }
+
+      return false;
+    }
 }
