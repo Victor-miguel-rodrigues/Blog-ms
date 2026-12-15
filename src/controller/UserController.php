@@ -28,6 +28,7 @@ class UserController {
         $dados = $this->model->login($req['email']);
 
         if(!empty($dados) and $req['email'] === $dados[0]->email and $req['senha'] === $dados[0]->senha){
+            $_SESSION['usuario'] = true;
             return json_encode(['sucesso' => true]);
         }else{
           return json_encode(['sucesso' => false]);

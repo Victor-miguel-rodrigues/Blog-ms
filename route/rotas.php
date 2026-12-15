@@ -3,11 +3,13 @@
 use blog\simple\controller\ApiController;
 use blog\simple\controller\TestController;
 use blog\simple\controller\UserController;
+use blog\simple\middleware\GuestMiddleware;
+use blog\simple\middleware\RouteMiddleware;
 use Pecee\SimpleRouter\SimpleRouter;
 
 SimpleRouter::setDefaultNamespace('blog\simple\controller');
 
-SimpleRouter::get('crud-simples/', [TestController::class, 'index']);
+SimpleRouter::get('crud-simples/', [TestController::class, 'index'])->addMiddleware(GuestMiddleware::class);
 
 
 
@@ -19,9 +21,9 @@ SimpleRouter::group(['prefix' => 'crud-simples/'], function () {
 });
 
 SimpleRouter::group(['prefix' => 'crud-simples'], function () {
-        SimpleRouter::get('/app', [TestController::class, 'app']);
+        SimpleRouter::get('/app', [TestController::class, 'app'])->addMiddleware(GuestMiddleware::class);
         SimpleRouter::post('app/login', [UserController::class, 'login']);
-        SimpleRouter::get('app/home', [TestController::class, 'home']);
+        SimpleRouter::get('app/home', [TestController::class, 'home'])->addMiddleware(RouteMiddleware::class);
         SimpleRouter::post("app/logout", [UserController::class, 'logout']);
         SimpleRouter::get('app/cadastro/noticiais', [TestController::class, 'cadastro']);
 });
