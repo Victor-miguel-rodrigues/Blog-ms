@@ -38,8 +38,6 @@ class ApiModel {
 
         $stmt = $instante->query("select * from noticiais");
 
-        $stmt->execute();
-
         if(!$stmt){
             http_response_code(400);
         }
@@ -47,7 +45,16 @@ class ApiModel {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+   public function getCidades(){
+      $instante = $this->config->RequisicaoDB();
 
+      $stmt = $instante->query("select distinct  cidade from noticiais");
+
+      if($stmt->rowCount() <= 0){
+         
+      }
+      return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 
     public function delete($id){
       $instante = $this->config->RequisicaoDB();

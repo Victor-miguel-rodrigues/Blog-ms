@@ -14,7 +14,8 @@ SimpleRouter::get('crud-simples/', [TestController::class, 'index']);
 SimpleRouter::group(['prefix' => 'crud-simples/'], function () {
         SimpleRouter::get('api/posters', [ApiController::class, 'all']);
         SimpleRouter::post('api/cadastrarNoticiais', [ApiController::class, 'cadastrarNoticia']);
-         SimpleRouter::post('api/noticias/delete/{id}', [ApiController::class, 'delete']);
+        SimpleRouter::post('api/noticias/delete/{id}', [ApiController::class, 'delete']);
+        SimpleRouter::get('api/posters/cidades', [ApiController::class, 'getCidades']);
 });
 
 SimpleRouter::group(['prefix' => 'crud-simples'], function () {

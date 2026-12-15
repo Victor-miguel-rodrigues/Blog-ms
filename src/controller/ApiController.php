@@ -22,6 +22,10 @@ class ApiController {
         return json_encode($dadosDb);
     }
 
+    public function getCidades(){
+        $dadosDb = $this->model->getCidades();
+        return json_encode($dadosDb);
+    }
 
     public function cadastrarNoticia(){
         

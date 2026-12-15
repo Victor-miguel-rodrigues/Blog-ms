@@ -159,3 +159,40 @@ const noticiais = document.querySelector("#cadasatrarNoticiais");
 noticiais.addEventListener("click", function(){
         noticiais;
 });
+
+let cidades  = document.querySelector('#cid')
+
+async function getCidades(){
+
+    try{
+        const requisicao = await fetch('/crud-simples/api/posters/cidades',{
+            method: 'GET',
+            headers: {
+    
+            }
+        });
+
+        if(!requisicao){
+            throw new Error("Falhou");
+        }
+
+        const resultado = await requisicao.json();
+        let cidade = `<option value="escolher">Escolha uma cidade</option>`;
+
+        console.log(resultado);
+        
+        for(let a = 0; a < resultado.length; a++){
+            cidade += `
+                <option value="cid">${resultado[a].cidade}</option>
+            `
+        }
+
+        cidades.innerHTML = cidade;
+    }catch(error){
+
+    }
+}
+
+
+
+getCidades();
