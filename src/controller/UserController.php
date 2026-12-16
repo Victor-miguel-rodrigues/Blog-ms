@@ -39,7 +39,11 @@ class UserController {
 
 
     public function logout(){
-        return json_encode(['recebido' => "sim"]);
+        session_destroy();
+        session_unset();
+        $_SESSION['usuario'] = false;
+
+        return json_encode(['sucesso' => true]);
     }
 
 }

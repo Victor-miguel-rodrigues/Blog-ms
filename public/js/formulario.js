@@ -26,7 +26,7 @@ form.addEventListener('submit', function(event){
                 
                 let dados = {email : email.value, senha: password.value}
 
-                //console.log(dados)
+                
                 let response = await fetch('/crud-simples/app/login', {
                     method: 'POST',
                     headers: { 'Content-Type' : 'application/json' },

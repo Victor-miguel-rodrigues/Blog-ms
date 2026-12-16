@@ -138,20 +138,25 @@ logout.addEventListener("click", function(){
             headers: { 'Content-Type' : 'application/json' },
         });
 
-
-
         if(!response){
              throw new Error("")
         }
 
         const resultado = await response.json();
+        if(resultado.sucesso){
+            Swal.fire({
+                 title: "logout realizado com sucesso",
+                 icon: 'success'
+            })
 
-
+            setTimeout(() => {
+                    window.location.href = "/crud-simples/app";
+            }, 1500)
+        }
     }
 
     logoute();
 });
-
 
 
 const noticiais = document.querySelector("#cadasatrarNoticiais");
