@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>nova notícia</title>
-    <link rel="stylesheet" href="../../public/css/style.css?">
-    <link rel="stylesheet" href="../../public/css/cadastro.css?">
+    <link rel="stylesheet" href="../../public/css/style.css?9999">
+    <link rel="stylesheet" href="../../public/css/cadastro.css?999">
 </head>
 <body>
 
@@ -31,12 +31,15 @@
                 <label for="titulo">Título</label>
                 <input id="titulo" name="titulo" type="text" maxlength="120" required aria-describedby="titulo-erro">
                 <p id="titulo-erro" class="err" hidden>Informe um título para publicar. Use até 120 caracteres.</p>
+                <span id="null" hidden>null</span>
             </div>
 
             <div>
                 <label for="descricao">Descrição</label>
                 <textarea id="descricao" name="descricao" required aria-describedby="descricao-dica"></textarea>
                 <p id="descricao-dica" class="hint">Texto da notícia. Descreva também a imagem para quem usa leitor de tela.</p>
+                <span id="null-text" hidden>null</span>
+
             </div>
 
             <div class="grid">
@@ -49,21 +52,20 @@
                         <option value="economia">Economia</option>
                         <option value="esportes">Esportes</option>
                     </select>
+                    <span id="null-categoria" hidden>null</span>
                 </div>
 
                 <div>
                     <label for="cidade">Cidade</label>
                     <select id="cidade" name="cidade" required>
-                        <option value="">Selecione</option>
-                        <option value="corumba">Corumbá</option>
-                        <option value="campo-grande">Campo Grande</option>
-                        <option value="dourados">Dourados</option>
                     </select>
+                    <span id="null-cidade" hidden>null</span>
                 </div>
 
                 <div>
                     <label for="data">Data</label>
                     <input id="data" name="data" type="date" required>
+                    <span id="null-data" hidden>null</span>
                 </div>
             </div>
 
@@ -71,6 +73,7 @@
                 <label for="imagem">Imagem de capa (URL)</label>
                 <input id="imagem" name="imagem" type="url" placeholder="https://..." required aria-describedby="imagem-dica">
                 <p id="imagem-dica" class="hint">Link direto da imagem (JPG ou PNG).</p>
+                <span id="null-url" hidden>null</span>
             </div>
 
             <label class="destaque" for="destaque">
@@ -94,7 +97,7 @@
         </div>
     </footer>
 
-    <script src="../public/js/cadastro.js" defer></script>
+    <script src="../../public/js/cadastrarNoticias.js?9999" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </body>
 </html>

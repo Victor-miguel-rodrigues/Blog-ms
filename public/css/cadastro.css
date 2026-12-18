@@ -121,6 +121,31 @@ form button:disabled {
     cursor: not-allowed;
 }
 
+
+#null-text{
+    color: red;
+}
+
+#null{
+    color: red;
+}
+
+#null-categoria{
+    color: red;
+}
+
+#null-cidade{
+    color: red;
+}
+
+#null-data{
+    color: red;
+}
+
+#null-url{
+    color: red;
+}
+
 /* Foco visível */
 form button:focus-visible,
 input:focus-visible,

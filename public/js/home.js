@@ -184,8 +184,6 @@ async function getCidades(){
         const resultado = await requisicao.json();
         let cidade = `<option value="escolher">Escolha uma cidade</option>`;
 
-        console.log(resultado);
-        
         for(let a = 0; a < resultado.length; a++){
             cidade += `
                 <option value="cid">${resultado[a].cidade}</option>
