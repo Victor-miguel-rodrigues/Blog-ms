@@ -51,7 +51,7 @@ async function getCidade(){
 getCidade();
 
 
-formulario.addEventListener('submit', function(event) {
+formulario.addEventListener('submit', async function(event) {
     event.preventDefault();
 
     // Reseta todos os erros
@@ -94,22 +94,68 @@ formulario.addEventListener('submit', function(event) {
     }
 
 
-    if (formulario.elements.imagem.value.trim() === '') {
+    const imagem = formulario.elements.imagem.value.trim();
+
+
+
+    if (imagem === '') {
         url.hidden = false;
         url.textContent = "Informe a URL da imagem";
         valido = false;
     } else {
         try {
-            new URL(formulario.elements.imagem.value);
+            const endereco = new URL(imagem);
+
+            if (!['http:', 'https:'].includes(endereco.protocol)) {
+                throw new Error();
+            }
+
         } catch {
             url.hidden = false;
             url.textContent = "URL inválida";
             valido = false;
         }
-    }   
+    }
 
     if (valido) {
-        console.log(formulario.titulo.value);
-        // enviar formulário...
+        
+        try{
+             let dados = {
+                "titulo": formulario.titulo.value,
+                "descricao": formulario.descricao.value,
+                "categoria": formulario.categoria.value,
+                "data": formulario.data.value,
+                "destaque": formulario.destaque.checked,
+                "cidade": formulario.cidade.value,
+                "imagem": imagem
+            }
+
+            const posterSend = await fetch('/crud-simples/api/cadastrarNoticiais', {
+                method: 'POST',
+                headers: {
+                    'Content-Type' : 'application/json'
+                },
+                body: JSON.stringify(dados)
+            })
+
+
+
+            if(!posterSend.ok){
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+
+            const response = await posterSend.json();
+
+
+            if(response.status === "criado com sucesso"){
+                 Swal.fire({
+                    icon: "success",
+                    title: "Notícia cadastrada!"
+                })
+            }
+        }catch(errro){
+            login.textContent = 'Falha na requisição' + error;
+        }
     }
 });
